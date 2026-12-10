@@ -20,11 +20,11 @@ const EmptyState = ({
   const getIcon = () => {
     switch (icon) {
       case 'youtube':
-        return <YouTube sx={{ fontSize: 80, color: '#FF0000' }} />;
+        return <YouTube sx={{ fontSize: 42, color: 'primary.main' }} />;
       case 'summarize':
-        return <Summarize sx={{ fontSize: 80, color: '#FF0000' }} />;
+        return <Summarize sx={{ fontSize: 42, color: 'secondary.light' }} />;
       default:
-        return <SearchIcon sx={{ fontSize: 80, color: '#666666' }} />;
+        return <SearchIcon sx={{ fontSize: 42, color: 'primary.main' }} />;
     }
   };
 
@@ -35,12 +35,24 @@ const EmptyState = ({
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        py: 10,
+        py: 7,
         px: 2,
-        textAlign: 'center'
+        textAlign: 'center',
       }}
     >
-      {getIcon()}
+      <Box
+        sx={{
+          width: 82,
+          height: 82,
+          display: 'grid',
+          placeItems: 'center',
+          borderRadius: '26px',
+          background: 'linear-gradient(145deg, rgba(89, 225, 197, 0.13), rgba(148, 136, 255, 0.12))',
+          border: '1px solid rgba(151, 170, 200, 0.15)',
+        }}
+      >
+        {getIcon()}
+      </Box>
       
       <Typography 
         variant="h5" 
@@ -70,10 +82,9 @@ const EmptyState = ({
           startIcon={icon === 'search' ? <SearchIcon /> : <Summarize />}
           onClick={onAction}
           sx={{
-            backgroundColor: '#FF0000',
-            '&:hover': {
-              backgroundColor: '#CC0000'
-            }
+            backgroundColor: 'primary.main',
+            color: '#071411',
+            '&:hover': { backgroundColor: 'primary.dark' },
           }}
         >
           {actionLabel}

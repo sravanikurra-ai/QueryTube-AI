@@ -13,7 +13,6 @@ import {
   ListItem,
   ListItemText,
   ListItemIcon,
-  Divider,
   CircularProgress,
   Alert
 } from '@mui/material';
@@ -102,7 +101,7 @@ const DashboardPage = () => {
       {/* System Status */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
         <Grid item xs={12} md={6}>
-          <Paper sx={{ p: 3, backgroundColor: '#212121' }}>
+          <Paper sx={{ p: 3, bgcolor: 'background.paper' }}>
             <Typography variant="h6" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
               <VideoLibrary /> Database Status
             </Typography>
@@ -149,7 +148,7 @@ const DashboardPage = () => {
         </Grid>
 
         <Grid item xs={12} md={6}>
-          <Paper sx={{ p: 3, backgroundColor: '#212121' }}>
+          <Paper sx={{ p: 3, bgcolor: 'background.paper' }}>
             <Typography variant="h6" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
               <TrendingUp /> AI Summarizer Status
             </Typography>
@@ -197,14 +196,14 @@ const DashboardPage = () => {
 
       {/* Top Channels */}
       {stats?.top_channels && Object.keys(stats.top_channels).length > 0 && (
-        <Paper sx={{ p: 3, mb: 4, backgroundColor: '#212121' }}>
+        <Paper sx={{ p: 3, mb: 4, bgcolor: 'background.paper' }}>
           <Typography variant="h6" sx={{ mb: 2 }}>
             Top Channels by Video Count
           </Typography>
           <Grid container spacing={2}>
             {Object.entries(stats.top_channels).map(([channel, count], index) => (
               <Grid item xs={12} sm={6} md={4} lg={3} key={channel}>
-                <Card sx={{ backgroundColor: '#1C1C1C' }}>
+                <Card sx={{ bgcolor: '#0c1422' }}>
                   <CardContent>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
                       <Typography variant="subtitle2" noWrap sx={{ maxWidth: '70%' }}>
@@ -226,13 +225,13 @@ const DashboardPage = () => {
       )}
 
       {/* Health Status */}
-      <Paper sx={{ p: 3, backgroundColor: '#212121' }}>
+      <Paper sx={{ p: 3, bgcolor: 'background.paper' }}>
         <Typography variant="h6" sx={{ mb: 2 }}>
           System Health
         </Typography>
         <Grid container spacing={2}>
           <Grid item xs={12} md={4}>
-            <Card sx={{ backgroundColor: '#1C1C1C' }}>
+            <Card sx={{ bgcolor: '#0c1422' }}>
               <CardContent>
                 <Typography variant="subtitle2" sx={{ mb: 1 }}>
                   API Status
@@ -252,7 +251,7 @@ const DashboardPage = () => {
           </Grid>
 
           <Grid item xs={12} md={4}>
-            <Card sx={{ backgroundColor: '#1C1C1C' }}>
+            <Card sx={{ bgcolor: '#0c1422' }}>
               <CardContent>
                 <Typography variant="subtitle2" sx={{ mb: 1 }}>
                   Database Connection
@@ -272,7 +271,7 @@ const DashboardPage = () => {
           </Grid>
 
           <Grid item xs={12} md={4}>
-            <Card sx={{ backgroundColor: '#1C1C1C' }}>
+            <Card sx={{ bgcolor: '#0c1422' }}>
               <CardContent>
                 <Typography variant="subtitle2" sx={{ mb: 1 }}>
                   Summarizer Status

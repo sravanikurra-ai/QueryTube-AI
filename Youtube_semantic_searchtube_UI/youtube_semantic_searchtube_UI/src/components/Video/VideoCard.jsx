@@ -10,7 +10,6 @@ import {
   Tooltip,
   LinearProgress,
   Button,
-  Collapse
 } from '@mui/material';
 import {
   PlayCircle,
@@ -24,7 +23,7 @@ import {
   Description
 } from '@mui/icons-material';
 import { motion } from 'framer-motion';
-import { formatNumber, formatDuration, getSimilarityColor, truncateText } from '../../utils/formatters';
+import { formatNumber, formatDuration, getSimilarityColor } from '../../utils/formatters';
 
 const VideoCard = ({ video, onSummarize, onOpenVideo, onLike, liked = false, compact = false }) => {
   const [expanded, setExpanded] = useState(false);
@@ -41,7 +40,7 @@ const VideoCard = ({ video, onSummarize, onOpenVideo, onLike, liked = false, com
   // Handle missing video data
   if (!video) {
     return (
-      <Card sx={{ p: 3, textAlign: 'center', backgroundColor: '#212121' }}>
+      <Card sx={{ p: 3, textAlign: 'center', bgcolor: 'background.paper' }}>
         <Typography color="text.secondary">No video data available</Typography>
       </Card>
     );
@@ -62,7 +61,7 @@ const VideoCard = ({ video, onSummarize, onOpenVideo, onLike, liked = false, com
             transition: 'transform 0.2s, box-shadow 0.2s',
             '&:hover': {
               transform: 'translateX(4px)',
-              boxShadow: '0 4px 12px rgba(255, 0, 0, 0.2)',
+              boxShadow: '0 10px 24px rgba(0, 0, 0, 0.25)',
             }
           }}
         >
@@ -211,7 +210,7 @@ const VideoCard = ({ video, onSummarize, onOpenVideo, onLike, liked = false, com
           transition: 'transform 0.2s, box-shadow 0.2s',
           '&:hover': {
             transform: 'translateY(-4px)',
-            boxShadow: '0 8px 24px rgba(255, 0, 0, 0.2)',
+            boxShadow: '0 16px 32px rgba(0, 0, 0, 0.28)',
           }
         }}
       >
@@ -315,9 +314,10 @@ const VideoCard = ({ video, onSummarize, onOpenVideo, onLike, liked = false, com
                 aria-label={`Preview ${video.title || 'video'} here`}
                 onClick={() => setIsEmbeddedPreviewOpen(true)}
                 sx={{
-                  backgroundColor: 'rgba(255, 0, 0, 0.9)',
+                  backgroundColor: 'rgba(89, 225, 197, 0.92)',
+                  color: '#071411',
                   '&:hover': {
-                    backgroundColor: '#FF0000'
+                    backgroundColor: 'primary.main',
                   }
                 }}
               >
@@ -505,10 +505,10 @@ const VideoCard = ({ video, onSummarize, onOpenVideo, onLike, liked = false, com
                   size="small"
                   onClick={() => onLike(video)}
                   sx={{
-                    backgroundColor: liked ? '#FF0000' : 'rgba(255,255,255,0.08)',
-                    color: liked ? 'white' : 'inherit',
+                    backgroundColor: liked ? 'primary.main' : 'rgba(255,255,255,0.055)',
+                    color: liked ? '#071411' : 'inherit',
                     '&:hover': {
-                      backgroundColor: liked ? '#D10000' : 'rgba(255,255,255,0.16)'
+                      backgroundColor: liked ? 'primary.dark' : 'rgba(255,255,255,0.12)'
                     }
                   }}
                 >

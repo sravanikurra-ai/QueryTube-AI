@@ -86,7 +86,7 @@ const VideoDetailsPage = () => {
 
   return (
     <Container maxWidth="md" sx={{ py: 3, mt: 8 }}>
-      <Card sx={{ backgroundColor: '#212121' }}>
+      <Card sx={{ bgcolor: 'background.paper' }}>
         <CardMedia
           component="img"
           height="320"

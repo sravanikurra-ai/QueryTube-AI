@@ -64,9 +64,9 @@ const ProfilePage = () => {
       )}
 
       {profile?.logged_in ? (
-        <Paper sx={{ p: 4, backgroundColor: '#212121' }}>
+        <Paper sx={{ p: 4, bgcolor: 'background.paper' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
-            <Person sx={{ fontSize: 40, color: '#FF0000' }} />
+            <Person sx={{ fontSize: 40, color: 'primary.main' }} />
             <Box>
               <Typography variant="h5">{profile.username}</Typography>
               <Typography variant="body2" color="text.secondary">
@@ -92,7 +92,7 @@ const ProfilePage = () => {
           </Button>
         </Paper>
       ) : (
-        <Paper sx={{ p: 4, backgroundColor: '#212121' }}>
+        <Paper sx={{ p: 4, bgcolor: 'background.paper' }}>
           <Typography variant="h6" sx={{ mb: 3, display: 'flex', alignItems: 'center', gap: 1 }}>
             <Login /> Sign In
           </Typography>
@@ -103,7 +103,7 @@ const ProfilePage = () => {
               onChange={(e) => setUsername(e.target.value)}
               fullWidth
               variant="filled"
-              InputProps={{ sx: { backgroundColor: '#121212' } }}
+              InputProps={{ sx: { bgcolor: '#0c1422' } }}
             />
             <TextField
               label="Email"
@@ -111,7 +111,7 @@ const ProfilePage = () => {
               onChange={(e) => setEmail(e.target.value)}
               fullWidth
               variant="filled"
-              InputProps={{ sx: { backgroundColor: '#121212' } }}
+              InputProps={{ sx: { bgcolor: '#0c1422' } }}
             />
             <Button
               variant="contained"

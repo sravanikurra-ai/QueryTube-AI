@@ -12,8 +12,6 @@ import {
   Chip
 } from '@mui/material';
 import {
-  FilterList,
-  Sort,
   GridView,
   ViewList
 } from '@mui/icons-material';
@@ -98,15 +96,15 @@ const VideosPage = () => {
         
         <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
           {/* View Toggle */}
-          <Box sx={{ display: 'flex', border: '1px solid #333', borderRadius: 1 }}>
+          <Box sx={{ display: 'flex', border: '1px solid rgba(151, 170, 200, 0.18)', borderRadius: 2, p: 0.4, gap: 0.5 }}>
             <Chip
               icon={<GridView />}
               label="Grid"
               onClick={() => setViewMode('grid')}
               sx={{
                 borderRadius: 1,
-                backgroundColor: viewMode === 'grid' ? '#FF0000' : 'transparent',
-                color: viewMode === 'grid' ? 'white' : 'inherit'
+                backgroundColor: viewMode === 'grid' ? 'primary.main' : 'transparent',
+                color: viewMode === 'grid' ? '#071411' : 'inherit'
               }}
             />
             <Chip
@@ -115,8 +113,8 @@ const VideosPage = () => {
               onClick={() => setViewMode('list')}
               sx={{
                 borderRadius: 1,
-                backgroundColor: viewMode === 'list' ? '#FF0000' : 'transparent',
-                color: viewMode === 'list' ? 'white' : 'inherit'
+                backgroundColor: viewMode === 'list' ? 'primary.main' : 'transparent',
+                color: viewMode === 'list' ? '#071411' : 'inherit'
               }}
             />
           </Box>

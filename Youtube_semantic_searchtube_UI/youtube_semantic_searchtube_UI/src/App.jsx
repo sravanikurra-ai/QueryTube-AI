@@ -6,7 +6,6 @@ import { Box } from '@mui/material';
 import theme from './styles/theme';
 import Header from './components/Layout/Header';
 import Sidebar from './components/Layout/Sidebar';
-import HomePage from './pages/HomePage';
 import SearchPage from './pages/SearchPage';
 import VideosPage from './pages/VideosPage';
 import SummaryPage from './pages/SummaryPage';
@@ -28,25 +27,24 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Router>
-        <Box sx={{ display: 'flex', minHeight: '100vh', backgroundColor: '#0F0F0F' }}>
-          <Header 
+        <Box className="app-shell" sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
+          <Header
             onMenuClick={handleDrawerToggle}
-            onSearchClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           />
-          
-          <Sidebar 
+
+          <Sidebar
             mobileOpen={mobileOpen}
             onClose={() => setMobileOpen(false)}
           />
-          
+
           <Box
             component="main"
+            className="app-main"
             sx={{
               flexGrow: 1,
-              p: 3,
-              width: { sm: `calc(100% - 240px)` },
-              ml: { sm: '240px' },
-              mt: '64px'
+              minWidth: 0,
+              px: { xs: 2, sm: 3, md: 4 },
+              pb: 5,
             }}
           >
             <Routes>

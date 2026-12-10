@@ -4,29 +4,55 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: dark;
+  --app-bg: #080e1b;
+  --app-surface: #111b2d;
+  --app-border: rgba(151, 170, 200, 0.14);
+  --app-accent: #59e1c5;
+  --app-violet: #9488ff;
+}
+
 body {
-  font-family: 'Roboto', 'Segoe UI', sans-serif;
-  background-color: #0F0F0F;
-  color: #FFFFFF;
+  font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+  background:
+    radial-gradient(ellipse at 82% -10%, rgba(148, 136, 255, 0.13), transparent 34rem),
+    radial-gradient(ellipse at 18% 20%, rgba(89, 225, 197, 0.06), transparent 30rem),
+    var(--app-bg);
+  color: #f3f6fc;
   overflow-x: hidden;
+  min-width: 320px;
+}
+
+#root {
+  min-height: 100vh;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1C1C1C;
+  background: #0b1220;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #FF0000;
-  border-radius: 5px;
+  background: #33425a;
+  border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF3333;
+  background: #59a997;
+}
+
+::selection {
+  color: #071411;
+  background: rgba(89, 225, 197, 0.8);
+}
+
+.app-main {
+  overflow: hidden;
 }
 
 /* Animations */
@@ -45,27 +71,24 @@ body {
   animation: fadeIn 0.5s ease-out;
 }
 
-/* YouTube-like styles */
 .youtube-card {
-  transition: all 0.2s ease;
-  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  border-radius: 16px;
   overflow: hidden;
 }
 
 .youtube-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(255, 0, 0, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
 }
 
-/* Gradient Text */
 .gradient-text {
-  background: linear-gradient(45deg, #FF0000, #FF6B6B);
+  background: linear-gradient(105deg, var(--app-accent) 4%, #9bafff 62%, var(--app-violet) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Loading Animation */
 .loading-pulse {
   animation: pulse 1.5s infinite;
 }
@@ -87,5 +110,16 @@ body {
   .container {
     padding-left: 16px;
     padding-right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -7,8 +7,6 @@ import {
   TextField,
   Button,
   Grid,
-  Card,
-  CardContent,
   CircularProgress,
   Alert,
   Chip,
@@ -20,11 +18,10 @@ import {
   PlayArrow,
   Download,
   ContentCopy,
-  Refresh,
   AutoAwesome,
   Summarize
 } from '@mui/icons-material';
-import { summarizeVideo, summaryGenerationEnabled, testSummary } from '../services/api';
+import { summarizeVideo, summaryGenerationEnabled } from '../services/api';
 
 const SummaryPage = () => {
   const [videoId, setVideoId] = useState('');
@@ -112,7 +109,7 @@ const SummaryPage = () => {
       </Box>
 
       {/* Input Section */}
-      <Paper sx={{ p: 3, mb: 4, backgroundColor: '#212121' }}>
+      <Paper sx={{ p: 3, mb: 4, bgcolor: 'background.paper' }}>
         <Grid container spacing={2} alignItems="flex-end">
           <Grid item xs={12} md={8}>
             <TextField
@@ -151,10 +148,10 @@ const SummaryPage = () => {
               onClick={handleSummarize}
               disabled={loading || !videoId.trim()}
               sx={{
-                backgroundColor: '#FF0000',
+                backgroundColor: 'primary.main',
                 py: 1.5,
                 '&:hover': {
-                  backgroundColor: '#CC0000'
+                  backgroundColor: 'primary.dark'
                 }
               }}
             >
@@ -202,7 +199,7 @@ const SummaryPage = () => {
 
       {/* Summary Display */}
       {summary && (
-        <Paper sx={{ p: 3, backgroundColor: '#212121' }}>
+        <Paper sx={{ p: 3, bgcolor: 'background.paper' }}>
           {/* Summary Header */}
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
             <Box>
@@ -238,7 +235,7 @@ const SummaryPage = () => {
               <Tooltip title="Watch on YouTube">
                 <IconButton 
                   onClick={() => window.open(`https://youtube.com/watch?v=${summary.video_id}`, '_blank')}
-                  sx={{ backgroundColor: '#FF0000', color: 'white', '&:hover': { backgroundColor: '#CC0000' } }}
+                  sx={{ backgroundColor: 'primary.main', color: '#071411', '&:hover': { backgroundColor: 'primary.dark' } }}
                 >
                   <PlayArrow />
                 </IconButton>
@@ -253,7 +250,7 @@ const SummaryPage = () => {
             <Typography variant="h6" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
               <Summarize /> Video Summary
             </Typography>
-            <Paper sx={{ p: 3, backgroundColor: '#1C1C1C', borderRadius: 2 }}>
+            <Paper sx={{ p: 3, bgcolor: '#0c1422', borderRadius: 2 }}>
               <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap', lineHeight: 1.8 }}>
                 {summary.summary}
               </Typography>
@@ -266,7 +263,7 @@ const SummaryPage = () => {
               <Typography variant="h6" sx={{ mb: 2 }}>
                 Transcript Excerpt
               </Typography>
-              <Paper sx={{ p: 3, backgroundColor: '#1C1C1C', borderRadius: 2 }}>
+              <Paper sx={{ p: 3, bgcolor: '#0c1422', borderRadius: 2 }}>
                 <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-wrap' }}>
                   {summary.transcript_excerpt}
                 </Typography>
@@ -319,7 +316,7 @@ const SummaryPage = () => {
 
       {/* No Summary State */}
       {!summary && !loading && !error && (
-        <Paper sx={{ p: 6, textAlign: 'center', backgroundColor: '#212121' }}>
+        <Paper sx={{ p: 6, textAlign: 'center', bgcolor: 'background.paper' }}>
           <AutoAwesome sx={{ fontSize: 60, color: '#666', mb: 2 }} />
           <Typography variant="h6" sx={{ mb: 1 }}>
             Generate Your First Summary

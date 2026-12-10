@@ -7,19 +7,18 @@ import {
   Chip,
   CircularProgress,
   Alert,
-  IconButton,
-  Tooltip,
   Button,
   Pagination
 } from '@mui/material';
 import {
-  Refresh
+  AutoAwesome,
+  Search as SearchIcon,
 } from '@mui/icons-material';
 import { motion, AnimatePresence } from 'framer-motion';
 import SearchBar from '../components/Search/SearchBar';
 import VideoCard from '../components/Video/VideoCard';
 import EmptyState from '../components/Common/EmptyState';
-import { searchVideos, searchVideosWithSummary, getHealthStatus } from '../services/api';
+import { searchVideos, getHealthStatus } from '../services/api';
 import {
   getRecentSearches,
   saveRecentSearches,
@@ -29,41 +28,29 @@ import {
   isVideoLiked
 } from '../utils/storage';
 
+const SEARCH_RESULT_LIMIT = 5;
+
 const SearchPage = () => {
+  const suggestedSearches = [
+    'How do black holes work?',
+    'Creative ways to learn coding',
+    'Why do we dream?',
+  ];
+
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [recentSearches, setRecentSearches] = useState(getRecentSearches());
-  const [likedVideos, setLikedVideos] = useState(getLikedVideos());
+  const [, setLikedVideos] = useState(getLikedVideos());
   const [apiStatus, setApiStatus] = useState(null);
   const [apiLoading, setApiLoading] = useState(true);
-  const [filters, setFilters] = useState({
-    channel: '',
-    sortBy: 'relevance',
-    includeSummary: false,
-    resultsCount: 5
-  });
-
-  const channelOptions = [
-    'BRIGHT SIDE',
-    'Kurzgesagt',
-    'Veritasium',
-    'Vsauce',
-    'Mark Rober'
-  ];
 
   useEffect(() => {
     setRecentSearches(getRecentSearches());
     setLikedVideos(getLikedVideos());
     checkApiStatus();
   }, []);
-
-  useEffect(() => {
-    if (searchResults.length > 0) {
-      setSearchResults(sortSearchResults([...searchResults], filters.sortBy));
-    }
-  }, [filters.sortBy]);
 
   const checkApiStatus = async () => {
     try {
@@ -119,8 +106,8 @@ const SearchPage = () => {
 
       const response = await searchVideos(
         query,
-        filters.resultsCount,
-        filters.channel || null
+        SEARCH_RESULT_LIMIT,
+        null
       );
 
       console.log('✅ Search results:', response);
@@ -129,7 +116,7 @@ const SearchPage = () => {
         setError(`No videos found for "${query}". Try different keywords.`);
         setSearchResults([]);
       } else {
-        const sortedResults = sortSearchResults(response.results, filters.sortBy);
+        const sortedResults = sortSearchResults(response.results, 'relevance');
         setSearchResults(sortedResults);
         setSearchQuery(query);
 
@@ -160,10 +147,6 @@ const SearchPage = () => {
       addWatchHistory(matchedVideo);
     }
     window.open(`https://youtube.com/watch?v=${videoId}`, '_blank');
-  };
-
-  const handleFilterChange = (key, value) => {
-    setFilters(prev => ({ ...prev, [key]: value }));
   };
 
   return (
@@ -200,24 +183,57 @@ const SearchPage = () => {
         </Alert>
       )}
 
-      {/* Search Header */}
-      <Box sx={{ mb: 4 }}>
-        <Typography 
-          variant="h4" 
-          sx={{ 
+      <Box sx={{ mb: 4, maxWidth: 1040 }}>
+        <Chip
+          icon={<AutoAwesome />}
+          label="MEANING-FIRST VIDEO DISCOVERY"
+          size="small"
+          sx={{
             mb: 2,
-            fontWeight: 700,
-            background: 'linear-gradient(45deg, #FF0000, #FF6B6B)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent'
+            px: 0.5,
+            bgcolor: 'rgba(148, 136, 255, 0.1)',
+            color: '#c4bdff',
+            border: '1px solid rgba(148, 136, 255, 0.2)',
+            '& .MuiChip-icon': { color: 'secondary.light' },
+            letterSpacing: '0.06em',
+            fontSize: '0.65rem',
+          }}
+        />
+        <Typography
+          variant="h3"
+          sx={{
+            mb: 1.5,
+            maxWidth: 760,
+            fontSize: { xs: '2rem', sm: '2.7rem', md: '3.2rem' },
+            lineHeight: 1.08,
+            fontWeight: 750,
+            letterSpacing: '-0.045em',
           }}
         >
-          YouTube Semantic Search
+          Find videos by meaning,{' '}
+          <Box component="span" className="gradient-text">
+            not just keywords.
+          </Box>
         </Typography>
-        
-        <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-          Search through 615+ videos by meaning. Transcript text is not included in this public index.
+
+        <Typography variant="body1" color="text.secondary" sx={{ mb: 2.5, maxWidth: 700 }}>
+          Describe an idea, question, or moment. QueryTube searches across 615+ videos using semantic matching.
         </Typography>
+
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2.5 }}>
+          <Chip
+            icon={<SearchIcon />}
+            label="615+ videos indexed"
+            size="small"
+            sx={{ bgcolor: 'rgba(89, 225, 197, 0.08)', color: 'primary.light', '& .MuiChip-icon': { color: 'primary.main' } }}
+          />
+          <Chip
+            label="Public index: metadata + embeddings"
+            size="small"
+            variant="outlined"
+            sx={{ borderColor: 'rgba(151, 170, 200, 0.19)', color: 'text.secondary' }}
+          />
+        </Box>
 
         <SearchBar
           onSearch={handleSearch}
@@ -225,6 +241,33 @@ const SearchPage = () => {
           recentSearches={recentSearches}
           onRecentSearchClick={handleSearch}
         />
+
+        {!isLoading && searchResults.length === 0 && !searchQuery && (
+          <Box sx={{ mt: 2.5 }}>
+            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.25, fontWeight: 600 }}>
+              TRY A SEARCH
+            </Typography>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+              {suggestedSearches.map((suggestion) => (
+                <Chip
+                  key={suggestion}
+                  label={suggestion}
+                  onClick={() => handleSearch(suggestion)}
+                  sx={{
+                    bgcolor: 'rgba(255,255,255,0.035)',
+                    border: '1px solid rgba(151, 170, 200, 0.16)',
+                    color: 'text.secondary',
+                    '&:hover': {
+                      bgcolor: 'rgba(89, 225, 197, 0.1)',
+                      borderColor: 'rgba(89, 225, 197, 0.35)',
+                      color: 'text.primary',
+                    },
+                  }}
+                />
+              ))}
+            </Box>
+          </Box>
+        )}
       </Box>
 
 
@@ -304,14 +347,6 @@ const SearchPage = () => {
         </AnimatePresence>
       )}
 
-      {/* Initial State */}
-      {!isLoading && searchResults.length === 0 && !searchQuery && (
-        <EmptyState
-          title="YouTube Semantic Search"
-          description="Search through 615+ videos by meaning. This public index does not include transcript text or transcript summaries."
-          icon="youtube"
-        />
-      )}
     </Container>
   );
 };

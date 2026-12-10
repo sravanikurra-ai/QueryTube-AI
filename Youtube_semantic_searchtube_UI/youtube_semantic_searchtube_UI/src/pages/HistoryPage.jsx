@@ -38,7 +38,7 @@ const HistoryPage = () => {
       </Typography>
 
       <GridContainer>
-        <Paper sx={{ p: 3, backgroundColor: '#212121', mb: 3 }}>
+        <Paper sx={{ p: 3, bgcolor: 'background.paper', mb: 3 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, gap: 1 }}>
             <History color="primary" />
             <Typography variant="h6">Watch History</Typography>
@@ -61,7 +61,7 @@ const HistoryPage = () => {
                     />
                     <Chip label={item.duration} size="small" color="secondary" />
                   </ListItem>
-                  <Divider sx={{ borderColor: '#333333' }} />
+                  <Divider sx={{ borderColor: 'rgba(151, 170, 200, 0.14)' }} />
                 </React.Fragment>
               ))}
             </List>
@@ -80,7 +80,7 @@ const HistoryPage = () => {
           )}
         </Paper>
 
-        <Paper sx={{ p: 3, backgroundColor: '#212121' }}>
+        <Paper sx={{ p: 3, bgcolor: 'background.paper' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, gap: 1 }}>
             <Search color="primary" />
             <Typography variant="h6">Recent Searches</Typography>
@@ -95,7 +95,7 @@ const HistoryPage = () => {
                   <ListItem>
                     <ListItemText primary={query} />
                   </ListItem>
-                  <Divider sx={{ borderColor: '#333333' }} />
+                  <Divider sx={{ borderColor: 'rgba(151, 170, 200, 0.14)' }} />
                 </React.Fragment>
               ))}
             </List>
