@@ -26,7 +26,7 @@ import {
   Comment,
   Refresh
 } from '@mui/icons-material';
-import { getStats, getHealthStatus, getSummarizerStatus } from '../services/api';
+import { getStats, getHealthStatus, getSummarizerStatus, summaryGenerationEnabled } from '../services/api';
 
 const DashboardPage = () => {
   const [stats, setStats] = useState(null);
@@ -45,7 +45,7 @@ const DashboardPage = () => {
       const [statsData, healthData, summarizerData] = await Promise.all([
         getStats(),
         getHealthStatus(),
-        getSummarizerStatus()
+        summaryGenerationEnabled ? getSummarizerStatus() : Promise.resolve(null)
       ]);
       
       setStats(statsData);
@@ -86,7 +86,9 @@ const DashboardPage = () => {
             Dashboard
           </Typography>
           <Typography variant="body1" color="text.secondary">
-            Overview of your YouTube video database and AI summarization system
+            {summaryGenerationEnabled
+              ? 'Overview of your video database and summary system'
+              : 'Overview of the public video index and API health'}
           </Typography>
         </Box>
         
@@ -100,7 +102,7 @@ const DashboardPage = () => {
 
       {/* System Status */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} md={summaryGenerationEnabled ? 6 : 12}>
           <Paper sx={{ p: 3, bgcolor: 'background.paper' }}>
             <Typography variant="h6" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
               <VideoLibrary /> Database Status
@@ -147,51 +149,53 @@ const DashboardPage = () => {
           </Paper>
         </Grid>
 
-        <Grid item xs={12} md={6}>
-          <Paper sx={{ p: 3, bgcolor: 'background.paper' }}>
-            <Typography variant="h6" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
-              <TrendingUp /> AI Summarizer Status
-            </Typography>
-            <List dense>
-              <ListItem>
-                <ListItemIcon>
-                  {summarizerStatus?.ai_available ? (
-                    <ThumbUp color="success" />
-                  ) : (
-                    <ThumbUp color="error" />
-                  )}
-                </ListItemIcon>
-                <ListItemText 
-                  primary="AI Availability" 
-                  secondary={summarizerStatus?.ai_available ? 'Available' : 'Unavailable'}
-                />
-                <Chip 
-                  label={summarizerStatus?.ai_available ? "Active" : "Inactive"} 
-                  color={summarizerStatus?.ai_available ? "success" : "error"} 
-                  size="small" 
-                />
-              </ListItem>
-              <ListItem>
-                <ListItemIcon>
-                  <Schedule color="primary" />
-                </ListItemIcon>
-                <ListItemText 
-                  primary="Model" 
-                  secondary={summarizerStatus?.model || 'llama3.2'}
-                />
-              </ListItem>
-              <ListItem>
-                <ListItemIcon>
-                  <Comment color="primary" />
-                </ListItemIcon>
-                <ListItemText 
-                  primary="Status" 
-                  secondary={summarizerStatus?.status || 'Unknown'}
-                />
-              </ListItem>
-            </List>
-          </Paper>
-        </Grid>
+        {summaryGenerationEnabled && (
+          <Grid item xs={12} md={6}>
+            <Paper sx={{ p: 3, bgcolor: 'background.paper' }}>
+              <Typography variant="h6" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
+                <TrendingUp /> AI Summarizer Status
+              </Typography>
+              <List dense>
+                <ListItem>
+                  <ListItemIcon>
+                    {summarizerStatus?.ai_available ? (
+                      <ThumbUp color="success" />
+                    ) : (
+                      <ThumbUp color="error" />
+                    )}
+                  </ListItemIcon>
+                  <ListItemText
+                    primary="AI Availability"
+                    secondary={summarizerStatus?.ai_available ? 'Available' : 'Unavailable'}
+                  />
+                  <Chip
+                    label={summarizerStatus?.ai_available ? 'Active' : 'Inactive'}
+                    color={summarizerStatus?.ai_available ? 'success' : 'error'}
+                    size="small"
+                  />
+                </ListItem>
+                <ListItem>
+                  <ListItemIcon>
+                    <Schedule color="primary" />
+                  </ListItemIcon>
+                  <ListItemText
+                    primary="Model"
+                    secondary={summarizerStatus?.model || 'llama3.2'}
+                  />
+                </ListItem>
+                <ListItem>
+                  <ListItemIcon>
+                    <Comment color="primary" />
+                  </ListItemIcon>
+                  <ListItemText
+                    primary="Status"
+                    secondary={summarizerStatus?.status || 'Unknown'}
+                  />
+                </ListItem>
+              </List>
+            </Paper>
+          </Grid>
+        )}
       </Grid>
 
       {/* Top Channels */}
@@ -230,7 +234,7 @@ const DashboardPage = () => {
           System Health
         </Typography>
         <Grid container spacing={2}>
-          <Grid item xs={12} md={4}>
+          <Grid item xs={12} md={summaryGenerationEnabled ? 4 : 6}>
             <Card sx={{ bgcolor: '#0c1422' }}>
               <CardContent>
                 <Typography variant="subtitle2" sx={{ mb: 1 }}>
@@ -250,7 +254,7 @@ const DashboardPage = () => {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={4}>
+          <Grid item xs={12} md={summaryGenerationEnabled ? 4 : 6}>
             <Card sx={{ bgcolor: '#0c1422' }}>
               <CardContent>
                 <Typography variant="subtitle2" sx={{ mb: 1 }}>
@@ -270,25 +274,27 @@ const DashboardPage = () => {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={4}>
-            <Card sx={{ bgcolor: '#0c1422' }}>
-              <CardContent>
-                <Typography variant="subtitle2" sx={{ mb: 1 }}>
-                  Summarizer Status
-                </Typography>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <Typography variant="body2">
-                    {summarizerStatus?.status === 'available' ? '✅ Available' : '❌ Unavailable'}
+          {summaryGenerationEnabled && (
+            <Grid item xs={12} md={4}>
+              <Card sx={{ bgcolor: '#0c1422' }}>
+                <CardContent>
+                  <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                    Summarizer Status
                   </Typography>
-                  <Chip 
-                    label={summarizerStatus?.status || 'Unknown'} 
-                    color={summarizerStatus?.status === 'available' ? 'success' : 'error'} 
-                    size="small" 
-                  />
-                </Box>
-              </CardContent>
-            </Card>
-          </Grid>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <Typography variant="body2">
+                      {summarizerStatus?.status === 'available' ? '✅ Available' : '❌ Unavailable'}
+                    </Typography>
+                    <Chip
+                      label={summarizerStatus?.status || 'Unknown'}
+                      color={summarizerStatus?.status === 'available' ? 'success' : 'error'}
+                      size="small"
+                    />
+                  </Box>
+                </CardContent>
+              </Card>
+            </Grid>
+          )}
         </Grid>
       </Paper>
     </Container>

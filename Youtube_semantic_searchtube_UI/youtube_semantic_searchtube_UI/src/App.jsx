@@ -1,7 +1,7 @@
 import React from 'react';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Box } from '@mui/material';
 import theme from './styles/theme';
 import Header from './components/Layout/Header';
@@ -14,6 +14,7 @@ import HistoryPage from './pages/HistoryPage';
 import LikedVideosPage from './pages/LikedVideosPage';
 import ProfilePage from './pages/ProfilePage';
 import VideoDetailsPage from './pages/VideoDetailsPage';
+import { summaryGenerationEnabled } from './services/api';
 import './App.css';
 
 function App() {
@@ -52,7 +53,10 @@ function App() {
               <Route path="/search" element={<SearchPage />} />
               <Route path="/videos" element={<VideosPage />} />
               <Route path="/videos/:videoId" element={<VideoDetailsPage />} />
-              <Route path="/summarize" element={<SummaryPage />} />
+              <Route
+                path="/summarize"
+                element={summaryGenerationEnabled ? <SummaryPage /> : <Navigate to="/search" replace />}
+              />
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/history" element={<HistoryPage />} />
               <Route path="/liked" element={<LikedVideosPage />} />

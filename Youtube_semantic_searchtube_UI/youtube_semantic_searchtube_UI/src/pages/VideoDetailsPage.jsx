@@ -108,12 +108,6 @@ const VideoDetailsPage = () => {
             <Chip label={`Published: ${video.published_at || 'Unknown'}`} />
           </Box>
 
-          {!summaryGenerationEnabled && (
-            <Alert severity="info" sx={{ mb: 2 }}>
-              Summary generation is disabled in this public demo because its index does not contain transcripts.
-            </Alert>
-          )}
-
           <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
             {summaryGenerationEnabled && (
               <Button variant="contained" onClick={handleSummarize}>

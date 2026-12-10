@@ -82,18 +82,7 @@ const SummaryPage = () => {
   };
 
   if (!summaryGenerationEnabled) {
-    return (
-      <Container maxWidth="lg" sx={{ py: 3, mt: 8 }}>
-        <Box sx={{ mb: 4 }}>
-          <Typography variant="h4" sx={{ mb: 1 }}>
-            AI Video Summarizer
-          </Typography>
-          <Alert severity="info">
-            Summary generation is disabled in this public demo because its index does not contain transcripts. Local builds can use summaries with a transcript-enabled API index.
-          </Alert>
-        </Box>
-      </Container>
-    );
+    return null;
   }
 
   return (

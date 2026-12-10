@@ -24,6 +24,7 @@ import {
 } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import { formatNumber, formatDuration, getSimilarityColor } from '../../utils/formatters';
+import { summaryGenerationEnabled } from '../../services/api';
 
 const VideoCard = ({ video, onSummarize, onOpenVideo, onLike, liked = false, compact = false }) => {
   const [expanded, setExpanded] = useState(false);
@@ -464,7 +465,7 @@ const VideoCard = ({ video, onSummarize, onOpenVideo, onLike, liked = false, com
 
           {/* Action Buttons */}
           <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
-            {video.has_transcript !== false && (
+            {summaryGenerationEnabled && video.has_transcript !== false && onSummarize && (
               <Tooltip title="Summarize Video">
                 <IconButton
                   aria-label="Summarize video"

@@ -7,10 +7,10 @@ jest.mock('../services/api', () => ({
   testSummary: jest.fn()
 }));
 
-test('explains why summary generation is unavailable in the public demo', () => {
+test('renders no summary controls when the feature is disabled', () => {
   render(<SummaryPage />);
 
-  expect(screen.getByText(/summary generation is disabled in this public demo/i)).toBeInTheDocument();
+  expect(screen.queryByText('AI Video Summarizer')).not.toBeInTheDocument();
   expect(screen.queryByRole('textbox', { name: 'YouTube Video ID' })).not.toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Generate Summary' })).not.toBeInTheDocument();
 });

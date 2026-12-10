@@ -22,13 +22,14 @@ import {
   Person
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { summaryGenerationEnabled } from '../../services/api';
 
 const drawerWidth = 252;
 
 const menuItems = [
   { text: 'Discover', icon: <Search />, path: '/search' },
   { text: 'Video library', icon: <VideoLibrary />, path: '/videos' },
-  { text: 'Summarize', icon: <Summarize />, path: '/summarize' },
+  ...(summaryGenerationEnabled ? [{ text: 'Summarize', icon: <Summarize />, path: '/summarize' }] : []),
   { text: 'Insights', icon: <Dashboard />, path: '/dashboard' },
 ];
 
