@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: querytube-api
+    runtime: python
+    plan: free
+    buildCommand: >-
+      python -m pip install -r "Task-7(API creation)/requirements.txt"
+    startCommand: >-
+      cd "Task-7(API creation)" &&
+      python -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: CHROMA_DB_PATH
+        value: chroma_db
+      - key: CORS_ORIGINS
+        value: https://querytube-ui.onrender.com
+      - key: ENABLE_RERANKING
+        value: "false"
+
+  - type: web
+    name: querytube-ui
+    runtime: static
+    buildCommand: >-
+      cd "Youtube_semantic_searchtube_UI/youtube_semantic_searchtube_UI" &&
+      npm ci &&
+      npm run build
+    staticPublishPath: Youtube_semantic_searchtube_UI/youtube_semantic_searchtube_UI/build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://querytube-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

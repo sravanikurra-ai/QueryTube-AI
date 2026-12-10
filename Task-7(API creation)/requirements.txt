@@ -1,0 +1,16 @@
+# Core API
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+
+# Database
+chromadb==0.5.23
+
+# AI Summarization
+ollama==0.3.3
+
+# Utilities
+python-multipart==0.0.6
+requests==2.31.0
+pandas>=2.0
+youtube-transcript-api==0.6.0
