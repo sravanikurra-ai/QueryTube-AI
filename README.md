@@ -11,7 +11,7 @@ QueryTube searches YouTube videos by meaning rather than exact title keywords. I
 - Provides API health and interactive documentation at `/health` and `/docs`.
 - Includes a transcript-free public index: vectors and basic metadata are kept, but transcript text is not published.
 
-Transcript-dependent summaries are available only when the API is connected to a local index that contains transcripts. The public index intentionally omits them.
+Transcript-dependent summaries are available only when the API is connected to an index that contains transcripts. The public index intentionally omits them, and Render disables the summary controls with `REACT_APP_SUMMARIES_ENABLED=false`. Local builds leave this setting enabled by default.
 
 ## Run locally on Windows
 

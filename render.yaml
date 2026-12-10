@@ -30,6 +30,8 @@ services:
     envVars:
       - key: REACT_APP_API_URL
         value: https://querytube-api.onrender.com
+      - key: REACT_APP_SUMMARIES_ENABLED
+        value: "false"
     routes:
       - type: rewrite
         source: /*

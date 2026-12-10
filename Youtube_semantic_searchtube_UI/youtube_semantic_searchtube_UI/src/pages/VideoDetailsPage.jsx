@@ -12,7 +12,7 @@ import {
   Alert,
   Button
 } from '@mui/material';
-import { getVideoById, summarizeVideo } from '../services/api';
+import { getVideoById, summarizeVideo, summaryGenerationEnabled } from '../services/api';
 import { addWatchHistory, isVideoLiked, toggleLikeVideo } from '../utils/storage';
 
 const VideoDetailsPage = () => {
@@ -107,10 +107,18 @@ const VideoDetailsPage = () => {
             <Chip label={`Published: ${video.published_at || 'Unknown'}`} />
           </Box>
 
+          {!summaryGenerationEnabled && (
+            <Alert severity="info" sx={{ mb: 2 }}>
+              Summary generation is disabled in this public demo because its index does not contain transcripts.
+            </Alert>
+          )}
+
           <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
-            <Button variant="contained" onClick={handleSummarize}>
-              Generate Summary
-            </Button>
+            {summaryGenerationEnabled && (
+              <Button variant="contained" onClick={handleSummarize}>
+                Generate Summary
+              </Button>
+            )}
             <Button
               variant={liked ? 'contained' : 'outlined'}
               color={liked ? 'secondary' : 'primary'}
