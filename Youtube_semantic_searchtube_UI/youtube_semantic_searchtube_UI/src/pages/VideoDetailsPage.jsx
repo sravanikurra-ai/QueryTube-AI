@@ -14,6 +14,7 @@ import {
 } from '@mui/material';
 import { getVideoById, summarizeVideo, summaryGenerationEnabled } from '../services/api';
 import { addWatchHistory, isVideoLiked, toggleLikeVideo } from '../utils/storage';
+import { formatDuration } from '../utils/formatters';
 
 const VideoDetailsPage = () => {
   const { videoId } = useParams();
@@ -103,7 +104,7 @@ const VideoDetailsPage = () => {
 
           <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 3 }}>
             <Chip label={`Views: ${video.view_count?.toLocaleString() || 0}`} />
-            <Chip label={`Duration: ${video.duration || 'Unknown'}`} />
+            <Chip label={`Duration: ${formatDuration(video.duration)}`} />
             <Chip label={`Published: ${video.published_at || 'Unknown'}`} />
           </Box>
 
